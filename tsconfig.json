@@ -1,0 +1,31 @@
+{
+  "compilerOptions": {
+    "target": "ES6", // Modern target for async/await and better performance
+    "module": "CommonJS", // Required for Node.js
+    "rootDir": "./src", // Your source folder
+    "outDir": "./dist", // Output directory for compiled JavaScript files
+    "strict": true, // Enable strict type-checking options
+    "moduleResolution": "node", // Node.js-style module resolution
+    "esModuleInterop": true, // Enable interoperability between CommonJS and ES modules
+    "forceConsistentCasingInFileNames": true, // Ensure file names are case-sensitive
+    "skipLibCheck": true, // Skip type checking of declaration files
+    "resolveJsonModule": true, // Allow importing JSON files
+    "typeRoots": ["./node_modules/@types", "src/types"], // Include custom type definitions
+    "allowSyntheticDefaultImports": true, // Allow default imports for CommonJS modules
+    "noImplicitAny": true, // Disallow variables with implicit `any` types
+    "strictNullChecks": true, // Ensure null and undefined are handled
+    "noUnusedLocals": true, // Warn about unused local variables
+    "noFallthroughCasesInSwitch": true, // Ensure switch statements are exhaustive
+    "experimentalDecorators": true,
+    "emitDecoratorMetadata": true
+  },
+  "include": [
+    "src/**/*", // Include all files in the `src` directory
+    "src/types/**/*", // Include custom type definition files
+    "src/types"
+  ],
+  "exclude": [
+    "node_modules", // Exclude `node_modules` from compilation
+    "dist" // Exclude the output directory
+  ]
+}
