@@ -12,4 +12,8 @@ export const errors = {
     code: 404,
     message: "User not found",
   },
+  GENERAL_ERROR: {
+    code: 500,
+    message: "An unexpected error occurred",
+  },
 };
