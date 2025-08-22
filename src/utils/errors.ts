@@ -1,19 +1,36 @@
-export type ResponseError = {
-  code: number;
-  message: string;
-};
-
-export function ResponseError(key: keyof typeof errors): ResponseError {
-  return errors[key];
-}
-
 export const errors = {
-  USER_NOT_FOUND: {
-    code: 404,
-    message: "User not found",
+  // GENERIC
+  INVALID_PARAMETERS: {
+    code: 400,
+    message: "Invalid parameters",
+  },
+  UNAUTHORIZED: {
+    code: 401,
+    message: "Unauthorized",
+  },
+  NO_TOKEN_PROVIDED: {
+    code: 401,
+    message: "No token provided",
   },
   GENERAL_ERROR: {
     code: 500,
     message: "An unexpected error occurred",
   },
+
+  // USERS
+  USER_NOT_FOUND: {
+    code: 404,
+    message: "User not found",
+  },
 };
+
+export class ResponseError {
+  code: number;
+  message: string;
+
+  constructor(key: keyof typeof errors) {
+    const error = errors[key];
+    this.code = error.code;
+    this.message = error.message;
+  }
+}

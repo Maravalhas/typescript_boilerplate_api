@@ -8,7 +8,7 @@ import routes from "./routes/main";
 
 import { expressErrorHandler } from "./utils/middlewares";
 
-const port = process.env.PORT || 3000;
+const port = env.PORT;
 
 const app = express();
 
@@ -20,6 +20,8 @@ app.use(
 );
 app.use(cookieParser());
 app.use(helmet());
+
+app.set("query parser", "extended");
 app.use(express.json());
 
 app.use("/api", routes);

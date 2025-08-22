@@ -9,7 +9,7 @@ async function getUserById(id: number) {
   });
 
   if (!user) {
-    throw ResponseError("USER_NOT_FOUND");
+    throw new ResponseError("USER_NOT_FOUND");
   }
 
   return user;
@@ -23,7 +23,7 @@ async function getUserByEmail(email: string) {
   });
 
   if (!user) {
-    throw ResponseError("USER_NOT_FOUND");
+    throw new ResponseError("USER_NOT_FOUND");
   }
 
   return user;

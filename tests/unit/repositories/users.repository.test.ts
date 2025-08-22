@@ -20,7 +20,7 @@ describe("Users Repository", () => {
       prismaMock.users.findUnique.mockResolvedValueOnce(null);
 
       await expect(usersRepository.getUserByEmail(email)).rejects.toThrow(
-        ResponseError("USER_NOT_FOUND").message
+        new ResponseError("USER_NOT_FOUND").message
       );
       expect(prismaMock.users.findUnique).toHaveBeenCalledWith({
         where: { email },
@@ -44,7 +44,7 @@ describe("Users Repository", () => {
       prismaMock.users.findUnique.mockResolvedValueOnce(null);
 
       await expect(usersRepository.getUserById(id)).rejects.toThrow(
-        ResponseError("USER_NOT_FOUND").message
+        new ResponseError("USER_NOT_FOUND").message
       );
       expect(prismaMock.users.findUnique).toHaveBeenCalledWith({
         where: { id },
