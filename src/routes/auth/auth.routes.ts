@@ -1,15 +1,21 @@
 import { Router } from "express";
-import { promiseErrorHandler } from "../../utils/middlewares";
+import {
+  promiseErrorHandler,
+  validateAuthentication,
+} from "../../utils/middlewares";
 
 import authHandler from "./auth.handler";
 
 /* /auth */
 const router = Router();
 
-router.get("/", promiseErrorHandler(authHandler.handleValidateToken));
+// GET /auth
+router.get(
+  "/",
+  promiseErrorHandler(validateAuthentication, authHandler.handleValidateToken)
+);
 
+// POST /auth
 router.post("/", promiseErrorHandler(authHandler.handleTokenRequest));
-
-router.post("/refresh", promiseErrorHandler(authHandler.handleRefreshToken));
 
 export default router;

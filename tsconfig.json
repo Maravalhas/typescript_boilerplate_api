@@ -5,7 +5,6 @@
     "rootDir": "./", // Your source folder
     "outDir": "./dist", // Output directory for compiled JavaScript files
     "strict": true, // Enable strict type-checking options
-    "moduleResolution": "node", // Node.js-style module resolution
     "esModuleInterop": true, // Enable interoperability between CommonJS and ES modules
     "forceConsistentCasingInFileNames": true, // Ensure file names are case-sensitive
     "skipLibCheck": true, // Skip type checking of declaration files
@@ -18,9 +17,9 @@
     "noFallthroughCasesInSwitch": true, // Ensure switch statements are exhaustive
     "experimentalDecorators": true,
     "emitDecoratorMetadata": true,
-    "types": ["vitest/globals"]
+    "types": []
   },
-  "include": ["src", "tests"],
+  "include": ["src"],
   "exclude": [
     "node_modules", // Exclude `node_modules` from compilation
     "dist" // Exclude the output directory

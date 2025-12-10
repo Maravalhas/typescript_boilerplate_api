@@ -12,6 +12,14 @@ export const errors = {
     code: 401,
     message: "No token provided",
   },
+  INVALID_CREDENTIALS: {
+    code: 401,
+    message: "Invalid credentials",
+  },
+  INVALID_TOKEN: {
+    code: 401,
+    message: "Invalid token",
+  },
   GENERAL_ERROR: {
     code: 500,
     message: "An unexpected error occurred",
@@ -28,9 +36,11 @@ export class ResponseError {
   code: number;
   message: string;
 
-  constructor(key: keyof typeof errors) {
+  constructor(key: keyof typeof errors, customMessage?: string) {
     const error = errors[key];
     this.code = error.code;
-    this.message = error.message;
+    this.message = `${error.message}${
+      customMessage ? `: ${customMessage}` : ""
+    }`;
   }
 }

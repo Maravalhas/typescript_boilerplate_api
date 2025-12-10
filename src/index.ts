@@ -4,7 +4,7 @@ import cookieParser from "cookie-parser";
 import helmet from "helmet";
 
 import env from "./utils/env";
-import routes from "./routes/main";
+import routes from "./routes";
 
 import { expressErrorHandler } from "./utils/middlewares";
 

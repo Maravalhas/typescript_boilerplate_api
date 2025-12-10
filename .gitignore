@@ -1,5 +1,8 @@
+.idea
+.env
+
 node_modules
 coverage
-.idea
 
-.env
+/generated/prisma
+/secrets

@@ -1,61 +1,48 @@
 import { Request, Response } from "express";
 import authService from "../../services/auth.service";
+import { ResponseError } from "../../utils/errors";
+import { UserDTO } from "../../dtos/user";
+import z from "zod";
 
 async function handleTokenRequest(req: Request, res: Response) {
-  const { code, challenge } = req.query as {
-    code?: string;
-    challenge?: string;
-  };
+  const body = z.object({
+    email: z.email(),
+    password: z.string(),
+  });
 
-  if (!code || !challenge) {
-    return res.status(400).json({
-      error: "Missing code or challenge",
-    });
+  const { data, success } = body.safeParse(req.body);
+
+  if (!success) {
+    throw new ResponseError("INVALID_PARAMETERS");
   }
 
-  const { access_token, refresh_token } = await authService.generateToken(
-    code,
-    challenge
+  const { access_token } = await authService.authenticate(
+    data.email,
+    data.password
   );
 
-  res.cookie("refresh_token", refresh_token, {
+  res.cookie("access_token", access_token, {
     httpOnly: true,
     secure: true,
     sameSite: "lax",
     path: "/",
-    maxAge: 72 * 60 * 60 * 1000,
+    maxAge: 24 * 60 * 60 * 1000,
   });
-  return res.status(200).json({
-    access_token,
-  });
+
+  return res.status(200).json();
 }
 
-async function handleRefreshToken(req: Request, res: Response) {
-  const { refresh_token } = req.cookies;
-
-  const { access_token } = await authService.refreshToken(refresh_token);
-
-  return res.status(200).json({
-    access_token,
-  });
-}
-
-async function handleValidateToken(req: Request, res: Response) {
-  const token = req.headers.authorization?.split(" ")[1];
-
-  if (!token) {
-    return res.status(401).json({
-      error: "Unauthorized",
-    });
+async function handleValidateToken(_: Request, res: Response) {
+  if (!res.locals.user) {
+    throw new ResponseError("UNAUTHORIZED");
   }
 
-  const data = await authService.validateToken(token);
+  const dto = new UserDTO(res.locals.user);
 
-  return res.status(200).json(data);
+  return res.status(200).json(dto.toJSON());
 }
 
 export default {
   handleTokenRequest,
-  handleRefreshToken,
   handleValidateToken,
 };

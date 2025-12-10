@@ -12,16 +12,18 @@ export function expressErrorHandler(
   res.status(err.code).json({ message: err.message });
 }
 
-export function promiseErrorHandler(expressMiddleware: Function) {
-  return (req: Request, res: Response, next: Function) =>
-    expressMiddleware(req, res, next).catch((err: Error) => {
-      logger.error(req.path, err);
-      if (!(err instanceof ResponseError)) {
-        next(new ResponseError("GENERAL_ERROR"));
-      } else {
-        next(err);
-      }
-    });
+export function promiseErrorHandler(...expressMiddlewares: Function[]) {
+  return expressMiddlewares.map(
+    (middleware) => (req: Request, res: Response, next: Function) =>
+      middleware(req, res, next).catch((err: Error) => {
+        if (!(err instanceof ResponseError)) {
+          logger.error(req.baseUrl, err);
+          next(new ResponseError("GENERAL_ERROR"));
+        } else {
+          next(err);
+        }
+      })
+  );
 }
 
 export async function validateAuthentication(
@@ -29,14 +31,14 @@ export async function validateAuthentication(
   res: Response,
   next: Function
 ) {
-  const token = req.headers.authorization?.split(" ")[1];
+  const token = req.cookies.access_token;
 
   if (!token) {
     next(new ResponseError("NO_TOKEN_PROVIDED"));
     return;
   }
 
-  const data = await authService.validateToken(token).catch(() => {});
+  const data = await authService.validateToken(token);
 
   if (!data) {
     next(new ResponseError("UNAUTHORIZED"));
