@@ -3,10 +3,10 @@ import cors from "cors";
 import cookieParser from "cookie-parser";
 import helmet from "helmet";
 
-import env from "./utils/env";
-import routes from "./routes";
+import env from "@/shared/env";
+import routes from "@controllers";
 
-import { expressErrorHandler } from "./utils/middlewares";
+import { expressErrorHandler } from "@/shared/middlewares";
 
 const port = env.PORT;
 
@@ -16,7 +16,7 @@ app.use(
   cors({
     origin: env.ORIGIN,
     credentials: true,
-  })
+  }),
 );
 app.use(cookieParser());
 app.use(helmet());

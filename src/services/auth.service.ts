@@ -1,56 +1,21 @@
-import bcrypt from "bcryptjs";
-import jwt from "../utils/jwt";
-import { ResponseError } from "../utils/errors";
+import oauthClient, { OauthClient } from "@/clients/oauth/oauth.client";
+import env, { ENV } from "@/shared/env";
 
-import { User } from "../models/user";
+export class AuthService {
+  constructor(
+    private readonly env: ENV,
+    private readonly oauthClient: OauthClient,
+  ) {}
 
-import usersRepository from "../repositories/users.repository";
-
-type TokenPayload = {
-  id: string;
-  email: string;
-};
-
-async function authenticate(email: string, password: string) {
-  const user = await usersRepository.getUserByEmail(email);
-
-  if (!user) {
-    throw new ResponseError("INVALID_CREDENTIALS");
+  generateToken(code: string, challenge: string) {
+    return;
   }
 
-  const isPasswordValid = await bcrypt.compareSync(password, user.password);
-
-  if (!isPasswordValid) {
-    throw new ResponseError("INVALID_CREDENTIALS");
+  validateToken(token: string) {
+    return this.oauthClient.validateIdToken(token);
   }
-
-  const { access_token } = await generateToken(user);
-
-  return { user, access_token };
 }
 
-async function validateToken(access_token: string) {
-  let data: TokenPayload;
+const authService = new AuthService(env, oauthClient);
 
-  try {
-    data = jwt.verifyToken(access_token) as TokenPayload;
-  } catch (error) {
-    throw new ResponseError("UNAUTHORIZED");
-  }
-
-  return await usersRepository.getUserByEmail(data.email);
-}
-
-async function generateToken(user: User) {
-  const access_token = jwt.generateToken(
-    { id: user.id, email: user.email } as TokenPayload,
-    "1d"
-  );
-
-  return { access_token };
-}
-
-export default {
-  authenticate,
-  validateToken,
-};
+export default authService;

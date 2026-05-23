@@ -1,10 +1,8 @@
 import { Router } from "express";
 
-import authRouter from "./auth/auth.routes";
-
 /* /api */
 const router = Router();
 
-router.use("/auth", authRouter);
+router.route("/auth").get();
 
 export default router;

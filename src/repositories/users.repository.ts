@@ -1,37 +1,5 @@
-import { User } from "../models/user";
-import prisma from "../utils/prisma";
+import { PrismaClient } from "@prisma/client/extension";
 
-async function getUserById(id: string) {
-  const user = await prisma.users.findUnique({
-    where: {
-      id,
-      active: true,
-    },
-  });
-
-  if (!user) {
-    return;
-  }
-
-  return new User(user.id, user.email, user.name, user.password);
+export class AuthRepository {
+  constructor(private readonly prisma: PrismaClient) {}
 }
-
-async function getUserByEmail(email: string) {
-  const user = await prisma.users.findUnique({
-    where: {
-      email,
-      active: true,
-    },
-  });
-
-  if (!user) {
-    return;
-  }
-
-  return new User(user.id, user.email, user.name, user.password);
-}
-
-export default {
-  getUserById,
-  getUserByEmail,
-};
